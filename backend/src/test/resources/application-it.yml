@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+jwt:
+  secret: it-profile-secret-key-that-is-long-enough-32b
+  expiration: 900000
+
+logging:
+  level:
+    org.springframework.security: WARN
+    org.testcontainers: INFO

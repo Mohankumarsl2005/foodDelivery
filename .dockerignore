@@ -1,0 +1,12 @@
+**/target
+**/node_modules
+**/dist
+**/.git
+**/.github
+**/.idea
+**/.vscode
+**/*.log
+**/uploads
+**/docs
+docker-compose.yml
+frontend/.env

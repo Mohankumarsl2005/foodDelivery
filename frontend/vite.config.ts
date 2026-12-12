@@ -1,0 +1,14 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      // forward API calls and uploaded images to the backend in dev
+      '/api': 'http://localhost:8080',
+      '/uploads': 'http://localhost:8080',
+    },
+  },
+})

@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+jwt:
+  # no default: the application refuses to start without JWT_SECRET in prod
+  secret: ${JWT_SECRET}
+
+logging:
+  level:
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

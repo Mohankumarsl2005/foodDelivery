@@ -1,0 +1,102 @@
+.navbar {
+  background: var(--color-surface, #fff);
+  border-bottom: 1px solid var(--color-border, #eee);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.navbar-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text, #1c1c1c);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logo-highlight {
+  color: var(--color-primary, #e23744);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text-muted, #555);
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--color-primary, #e23744);
+  background: var(--color-primary-soft, #fdeeef);
+}
+
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 6px;
+  font-size: 1.2rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-username {
+  font-weight: 600;
+}
+
+.signup-button {
+  background: var(--color-primary, #e23744);
+  color: #fff;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-button:hover {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 720px) {
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 0.75rem;
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+}
