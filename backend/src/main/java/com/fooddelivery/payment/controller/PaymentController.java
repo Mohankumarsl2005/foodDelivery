@@ -1,18 +1,12 @@
 package com.fooddelivery.payment.controller;
 
-import com.fooddelivery.payment.entity.Payment;
+import com.fooddelivery.payment.dto.PaymentResponse;
 import com.fooddelivery.payment.entity.PaymentMethod;
 import com.fooddelivery.payment.service.PaymentService;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/payments")
@@ -25,42 +19,36 @@ public class PaymentController {
     }
 
     @PostMapping("/order/{orderId}")
-    public ResponseEntity<Payment> createPayment(
+    public ResponseEntity<PaymentResponse> createPayment(
             @PathVariable Long orderId,
             @RequestParam PaymentMethod paymentMethod,
             Authentication authentication) {
-
-        Payment payment = paymentService.createPayment(
-                orderId, paymentMethod, authentication.getName());
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(payment);
+        PaymentResponse response = PaymentResponse.from(
+                paymentService.createPayment(orderId, paymentMethod, authentication.getName()));
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    /** Processes a pending payment through the gateway. */
     @PostMapping("/{paymentId}/confirm")
-    public ResponseEntity<Payment> confirmPayment(
+    public ResponseEntity<PaymentResponse> confirmPayment(
             @PathVariable Long paymentId,
             Authentication authentication) {
-
-        return ResponseEntity.ok(
-                paymentService.confirmPayment(paymentId, authentication.getName()));
+        return ResponseEntity.ok(PaymentResponse.from(
+                paymentService.confirmPayment(paymentId, authentication.getName())));
     }
 
     @GetMapping("/{paymentId}")
-    public ResponseEntity<Payment> getPaymentById(
+    public ResponseEntity<PaymentResponse> getPaymentById(
             @PathVariable Long paymentId,
             Authentication authentication) {
-
-        return ResponseEntity.ok(
-                paymentService.getPaymentById(paymentId, authentication.getName()));
+        return ResponseEntity.ok(PaymentResponse.from(
+                paymentService.getPaymentById(paymentId, authentication.getName())));
     }
 
     @GetMapping("/order/{orderId}")
-    public ResponseEntity<Payment> getPaymentByOrderId(
+    public ResponseEntity<PaymentResponse> getPaymentByOrderId(
             @PathVariable Long orderId,
             Authentication authentication) {
-
-        return ResponseEntity.ok(
-                paymentService.getPaymentByOrderId(orderId, authentication.getName()));
+        return ResponseEntity.ok(PaymentResponse.from(
+                paymentService.getPaymentByOrderId(orderId, authentication.getName())));
     }
 }
